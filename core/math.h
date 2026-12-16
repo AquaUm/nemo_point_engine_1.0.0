@@ -12,10 +12,9 @@
 #include <glm/mat4x4.hpp>
 
 namespace math {
-    using Vec2 = glm::vec2;
-    using Vec3 = glm::vec3;
-    using Vec4 = glm::vec4;
-
+    using Vec2   = glm::vec2;
+    using Vec3   = glm::vec3;
+    using Vec4   = glm::vec4;
     using Mat2x2 = glm::mat2x2;
     using Mat2x3 = glm::mat2x3;
     using Mat2x4 = glm::mat2x4;
