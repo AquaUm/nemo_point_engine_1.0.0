@@ -1,4 +1,4 @@
-#include "../plugins/libcurl/libcurl.h"
+#include "libs/libcurl/libcurl.h"
 #include <cstdio>
 
 int main() {

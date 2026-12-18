@@ -9,7 +9,7 @@
     #include <unistd.h>
 #endif
 
-namespace core_logger {
+namespace nemoCore::logger {
     enum class EngineLogType{INFO, WARN, EROR, FATL};
     enum class EngineLogCategory{DATA, SOUND, GRAPHIC, INPUT, LOGIC, CORE, OTHER, NO_CATEGORY};
 

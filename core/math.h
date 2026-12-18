@@ -11,7 +11,7 @@
 #include <glm/mat4x3.hpp>
 #include <glm/mat4x4.hpp>
 
-namespace math {
+namespace nemoCore::math {
     using Vec2   = glm::vec2;
     using Vec3   = glm::vec3;
     using Vec4   = glm::vec4;
