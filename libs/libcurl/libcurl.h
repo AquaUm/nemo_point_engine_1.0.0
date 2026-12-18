@@ -1,9 +1,12 @@
 #include <curl/curl.h>
+
 #include <string>
 #include <vector>
+#include <atomic>
+#include <queue>
+#include <thread>
 
 namespace nemoLib::libcurl {
-    
     class HttpRequest {
         std::string baseUrl;
         std::string method = "GET";
@@ -22,8 +25,32 @@ namespace nemoLib::libcurl {
 
     };
 
+
+
+    class HttpResponce {
+        
+    };
+
+
+
+    struct Task {
+        HttpRequest req;
+        HttpResponce resp; 
+        Task(HttpRequest request, HttpResponce responce) { this->req = request; this->resp = responce; }
+        Task(HttpRequest request) { this->req = request; }
+    };
+
+
+
     class NetworkCore {
-        void init();
+        std::atomic<bool> runFlag = true;
+        std::queue<Task> tasks;
+        std::thread thread;
+
+        void run();
+
+    public:
+        void start();
         ~NetworkCore();
     };
 }

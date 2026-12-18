@@ -4,4 +4,7 @@ file(GLOB PROJECT_SOURCES CONFIGURE_DEPENDS
 )
 add_executable(project ${PROJECT_SOURCES})
 
-target_link_libraries(project PRIVATE nemoPointEngine)
+target_link_libraries(project PRIVATE 
+    nemoPointEngine 
+    libcurl
+)

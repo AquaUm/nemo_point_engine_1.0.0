@@ -11,10 +11,10 @@
     #include <unistd.h>
 #endif
 
-namespace core_logger {
-    math::Vec2 getTerminalSize() {
-        int width = 80;
-        int height = 24;
+namespace nemoCore::logger {
+    nemoCore::math::Vec2 getTerminalSize() {
+        int width = 10;
+        int height = 10;
 
     #ifdef _WIN32
         CONSOLE_SCREEN_BUFFER_INFO csbi;
@@ -30,7 +30,7 @@ namespace core_logger {
         }
     #endif
 
-        return math::Vec2{width, height};
+        return nemoCore::math::Vec2{width, height};
     }
 
     void sendEngineLog(EngineLog log) {

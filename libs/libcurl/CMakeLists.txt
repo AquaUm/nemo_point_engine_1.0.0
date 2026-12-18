@@ -3,7 +3,7 @@ file(GLOB LIB_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/*.h"
 )
 
-add_library(libcurl MODULE ${LIB_SOURCES})
+add_library(libcurl SHARED ${LIB_SOURCES})
 
 target_link_libraries(libcurl PRIVATE nemoPointEngine)
 
