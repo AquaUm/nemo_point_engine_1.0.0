@@ -1,10 +1,9 @@
-file(GLOB LIB_SOURCES CONFIGURE_DEPENDS
+file(GLOB LIBCURL_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/*.h"
 )
 
-add_library(libcurl SHARED ${LIB_SOURCES})
-
+add_library(libcurl SHARED ${LIBCURL_SOURCES})
 target_link_libraries(libcurl PRIVATE nemoPointEngine)
 
 find_package(CURL CONFIG REQUIRED)

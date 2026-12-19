@@ -13,18 +13,15 @@ namespace nemoCore::logger {
     enum class EngineLogType{INFO, WARN, EROR, FATL};
 
 
-
     enum class EngineLogCategory{CORE, PLUG, NO_CATEGORY};
 
 
-
     struct EngineLog {
-        std::string log;
-        EngineLogType type;
+        std::string       log;
+        EngineLogType     type;
         EngineLogCategory category;
-        std::string subcategory; 
+        std::string       subcategory; 
     };
-
 
 
     std::deque engineLogs;
