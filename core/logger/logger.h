@@ -35,4 +35,4 @@ namespace nemoCore::logger {
     void sendEngineLog(Type type, const std::string& message);
 }
 
-namespace ncLog = nc::logger;
+namespace ncLog = nemoCore::logger;

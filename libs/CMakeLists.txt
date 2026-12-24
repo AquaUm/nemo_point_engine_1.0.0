@@ -1,3 +1,2 @@
 #add_subdirectory(libcurl)
-add_subdirectory(resource_manager)
 add_subdirectory(simple_loop)
