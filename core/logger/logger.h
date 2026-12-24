@@ -10,17 +10,17 @@
 #endif
 
 namespace nemoCore::logger {
-    enum class EngineLogType{INFO, WARN, EROR, FATL};
+    enum class Type{INFO, WARN, EROR, FATL};
 
 
-    enum class EngineLogCategory{CORE, PLUG, NO_CATEGORY};
+    enum class Category{CORE, LIB, NO_CATEGORY};
 
 
     struct EngineLog {
-        std::string       log;
-        EngineLogType     type;
-        EngineLogCategory category;
-        std::string       subcategory; 
+        std::string log;
+        Type        type;
+        Category    category;
+        std::string subcategory; 
     };
 
 
@@ -30,7 +30,9 @@ namespace nemoCore::logger {
     nemoCore::math::Vec2 getTerminalSize();
 
     void sendEngineLog(EngineLog log);
-    void sendEngineLog(EngineLogType type, const std::string& message, EngineLogCategory category, const std::string& subCategory);
-    void sendEngineLog(EngineLogType type, const std::string& message, EngineLogCategory category);
-    void sendEngineLog(EngineLogType type, const std::string& message);
+    void sendEngineLog(Type type, const std::string& message, Category category, const std::string& subCategory);
+    void sendEngineLog(Type type, const std::string& message, Category category);
+    void sendEngineLog(Type type, const std::string& message);
 }
+
+namespace ncLog = nc::logger;

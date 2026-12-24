@@ -42,3 +42,7 @@ auto нежелателен.
 потом   include "..." внутри проекта.
 потом   include <...> из сторонних библиотек.
 потом   include <...> из библиотеки std.
+
+
+nemoLib -- все namespace, которые находятся в libs.
+nemoCore -- все namespace, которые находятся в core.

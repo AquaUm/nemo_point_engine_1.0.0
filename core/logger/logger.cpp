@@ -40,13 +40,13 @@ namespace nemoCore::logger {
         }
     }
     
-    void sendEngineLog(EngineLogType type, const std::string& message, EngineLogCategory category, const std::string& subCategory) {
+    void sendEngineLog(Type type, const std::string& message, Category category, const std::string& subCategory) {
         sendEngineLog(EngineLog{message, type, category, subCategory});
     }
-    void sendEngineLog(EngineLogType type, const std::string& message, EngineLogCategory category) {
+    void sendEngineLog(Type type, const std::string& message, Category category) {
         sendEngineLog(EngineLog{message, type, category, "no category"});
     }
-    void sendEngineLog(EngineLogType type, const std::string& message) {
-        sendEngineLog(EngineLog{message, type, EngineLogCategory::NO_CATEGORY, "no category"});
+    void sendEngineLog(Type type, const std::string& message) {
+        sendEngineLog(EngineLog{message, type, Category::NO_CATEGORY, "no category"});
     }
 }
