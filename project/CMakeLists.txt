@@ -6,5 +6,5 @@ add_executable(project ${PROJECT_SOURCES})
 
 target_link_libraries(project PRIVATE 
     nemoPointEngine 
-    libcurl
+    simple_loop
 )
