@@ -29,7 +29,7 @@ namespace nemoLib::simple_loop {
         bool running = false;
         float maxFPS    = 100.0f;
         float minFT     = 0.01f;
-        float FT        = 0.0f;
+        double FT        = 0.0f;
         float FPS       = 0.0f;
         CallbackFunction callback;
     };

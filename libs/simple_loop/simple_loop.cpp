@@ -39,17 +39,18 @@ namespace nemoLib::simple_loop {
 
         while (running) {
             const Clock::time_point frameStart = Clock::now();
-            FT = std::chrono::duration<float>(frameStart - previousFrame).count();
+            FT = std::chrono::duration<double>(frameStart - previousFrame).count();
             previousFrame = frameStart;
             FPS = FT > 0.0f ? 1.0f / FT : 0.0f;
 
             callback(FT);
 
             const Clock::time_point frameEnd = Clock::now();
+            const Clock::duration targetDuration =std::chrono::duration_cast<Clock::duration>(std::chrono::duration<double>(minFT));
 
             if (running) {
-                if ((frameEnd - frameStart) < std::chrono::duration<float>(minFT)) {
-                    std::this_thread::sleep_until(frameStart + std::chrono::duration<float>(minFT));
+                if ((frameEnd - frameStart) < targetDuration) {
+                    std::this_thread::sleep_until(frameStart + targetDuration);
                 }
             }
         }
