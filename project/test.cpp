@@ -4,21 +4,18 @@
 #include <cstdio>
 #include <string>
 #include <iostream>
-int num;
-float lastDelta;
+
 nl::simple_loop::Loop loop;
 
 void looper(float delta) {
-    num++;
-    if (num > 100) {
-        printf((std::to_string(loop.getFPS()) + "fps\n").c_str());
-        num = 0;
-    }
+    printf((std::to_string(delta) + "fps\n").c_str());
+    printf((std::to_string(loop.getMinFT()) + "minFT\n").c_str());
+    printf("\n");
 }
 
 int main() {
     loop.setCallback(looper);
-    loop.setMaxFPS(1000);
+    loop.setMaxFPS(100);
     loop.startLoop();
     return 0;
 }

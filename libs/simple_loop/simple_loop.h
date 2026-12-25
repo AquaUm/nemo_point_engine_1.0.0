@@ -7,14 +7,17 @@ namespace nemoLib::simple_loop {
     public:
         using CallbackFunction = std::function<void(float delta)>;
 
-        Loop(bool isPhysics, float maxFPS, CallbackFunction callback);
-        Loop(bool isPhysics, CallbackFunction callback);
+        Loop(float maxFPS, CallbackFunction callback);
+        Loop(CallbackFunction callback);
+        Loop() = default;
         ~Loop();
 
-        void setIsPhysics(bool is) { isPhysics = is; }
         void setCallback(CallbackFunction callback) { this->callback = callback; }
         void setMaxFPS(float maxFPS) { this->maxFPS = maxFPS; minFT = 1.0f / maxFPS; }
         float getFPS() const { return FPS; }
+        float getFT() const { return FT; }
+        float getMinFT() const { return minFT; }
+        float getMaxFPS() const { return maxFPS; }
 
         void startLoop();
         void stopLoop();
@@ -24,7 +27,6 @@ namespace nemoLib::simple_loop {
 
     private:
         bool running = false;
-        bool isPhysics = false;
         float maxFPS    = 100.0f;
         float minFT     = 0.01f;
         float FT        = 0.0f;
